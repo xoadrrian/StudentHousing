@@ -1,6 +1,4 @@
-
 /* My Tickets Page */
-/* Reset & Base Typography (Matching Dashboard & Login) */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -9,158 +7,248 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #e4eaf2;
-  color: #2c4c76;
+  background-color: #f1f5f9;
+  color: #1e293b;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-
-
-/* Main Reports Layout */
+/* Main Reports Layout (aligned with home.css .main-container) */
 .reports-container {
   flex: 1;
   width: 100%;
   max-width: 1060px;
   margin: 0 auto;
-  padding: 72px 24px 48px;
+  padding: 36px 24px 60px;
   display: flex;
   flex-direction: column;
+}
+
+/* Top Page Header */
+.page-header {
+  display: flex;
   justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
 }
 
-/* Category Headers & Divider */
-.reports-board {
-  width: 100%;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.reports-headers {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid #cbd3de;
-  padding-bottom: 14px;
-}
-
-.category-header {
-  text-align: center;
-}
-
-.category-header h2 {
-  font-size: 1rem;
+.page-header h1 {
+  font-size: 1.85rem;
   font-weight: 700;
   color: #2c4c76;
+  margin-bottom: 4px;
 }
 
-/* Two Columns for Report Items */
-.reports-columns {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 42px;
-  padding-top: 20px;
-}
-
-.report-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* Bottom Centered "+ New report" Button */
-.reports-footer {
-  display: flex;
-  justify-content: center;
-  padding-top: 36px;
+.page-subtitle {
+  font-size: 0.92rem;
+  color: #64748b;
 }
 
 .btn-new-report {
   background-color: #2e4e78;
   color: #ffffff;
   border: none;
-  border-radius: 5px;
-  padding: 12px 28px;
+  border-radius: 8px;
+  padding: 10px 18px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 3px 10px rgba(46, 78, 120, 0.22);
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .btn-new-report:hover {
-  background-color: #243f63;
-  transform: scale(1.02);
+  background-color: #223b5c;
 }
 
 .btn-new-report:active {
   transform: translateY(1px);
 }
 
+/* Two Columns Grid (Matches Home .bottom-grid) */
+.reports-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
 
-/* Container spacing inside each column */
+/* White Column Panel Cards */
+.ticket-column-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 20px rgba(46, 78, 120, 0.07);
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.column-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.column-title-group h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2c4c76;
+}
+
+.column-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.repair-dot {
+  background-color: #2b6cb0;
+}
+
+.community-dot {
+  background-color: #dd6b20;
+}
+
+.ticket-count {
+  background-color: #eef4fc;
+  color: #2c4c76;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Ticket List & Cards */
 .report-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* Individual Ticket Card */
 .report-item {
-  background-color: #ffffff;
-  border: 1px solid #e0e4e8;
-  border-left: 4px solid #2b6cb0; /* Accent bar on the left */
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #2b6cb0;
   border-radius: 8px;
   padding: 14px 16px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   cursor: pointer;
 }
 
-/* Hover feedback so users know the card is clickable */
 .report-item:hover {
+  background-color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  border-color: #cbd5e0;
+  box-shadow: 0 4px 12px rgba(46, 78, 120, 0.1);
 }
 
-/* Ticket Title */
 .report-item h3 {
-  margin: 0 0 6px 0;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #1a202c;
+  margin: 0 0 5px 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1e293b;
 }
 
-/* Ticket Description (clamped to 2 lines so long text stays neat) */
 .report-item p {
   margin: 0;
-  font-size: 0.9rem;
-  color: #4a5568;
+  font-size: 0.88rem;
+  color: #64748b;
   line-height: 1.4;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-/* Optional: Different accent color for Community Complaints column */
 #community-reports-list .report-item {
   border-left-color: #dd6b20;
 }
 
+/* Styled Empty State Box */
+.empty-state {
+  background-color: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 36px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.empty-state-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #e2e8f0;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.empty-state-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.empty-state-sub {
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+/* Toast Notification */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+}
+
+.toast {
+  background-color: #2e4e78;
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  animation: slideUp 0.25s ease;
+}
+
+.toast.error {
+  background-color: #c53030;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* Responsive Adjustments */
-@media (max-width: 720px) {
-  .reports-headers,
+@media (max-width: 768px) {
   .reports-columns {
     grid-template-columns: 1fr;
   }
 
-  .reports-headers {
-    gap: 12px;
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
 }
