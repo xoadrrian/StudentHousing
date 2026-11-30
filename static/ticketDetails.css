@@ -18,54 +18,7 @@ body {
   display: none !important;
 }
 
-/* Navbar 
-.navbar {
-  background-color: #2e4e78;
-  color: #ffffff;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  padding: 0 40px;
-}
 
-.nav-container {
-  width: 100%;
-  max-width: 1540px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 48px;
-}
-
-.nav-link {
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 400;
-  opacity: 0.9;
-  transition: opacity 0.2s ease;
-}
-
-.nav-link:hover,
-.nav-link.active {
-  opacity: 1;
-}
-
-.nav-link.active {
-  font-weight: 700;
-}
-*/
 /* Main Two-Column Grid */
 .details-container {
   width: 100%;
@@ -86,7 +39,9 @@ body {
 
 /* Left Card: Ticket Details */
 .details-card {
-  border-radius: 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(46, 78, 120, 0.07);
   padding: 28px 36px 36px;
   min-height: 430px;
   display: flex;
@@ -225,9 +180,32 @@ body {
   transform: translateY(1px);
 }
 
+.chat-bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.chat-bubble.mine {
+  align-self: flex-end;
+  background-color: #2e4e78;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble.other {
+  align-self: flex-start;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  border-bottom-left-radius: 4px;
+}
+
 /* Responsive Adjustments */
 @media (max-width: 840px) {
   .details-container {
     grid-template-columns: 1fr;
   }
 }
+

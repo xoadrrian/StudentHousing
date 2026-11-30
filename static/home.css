@@ -12,14 +12,14 @@ body {
   min-height: 100vh;
 }
 
-
+/* Split-Screen Layout */
 .login-layout {
   display: flex;
   min-height: 100vh;
   width: 100%;
 }
 
-
+/* Left Navy Panel */
 .brand-panel {
   width: 38%;
   min-width: 340px;
@@ -196,54 +196,6 @@ body {
   min-height: 100vh;
 }
 
-/* Navbar 
-.navbar {
-  background-color: #2e4e78;
-  color: #ffffff;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  padding: 0 40px;
-}
-
-.nav-container {
-  width: 100%;
-  max-width: 1540px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 48px;
-}
-
-.nav-link {
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 400;
-  opacity: 0.9;
-  transition: opacity 0.2s ease;
-}
-
-.nav-link:hover {
-  opacity: 1;
-}
-
-.nav-link.active {
-  font-weight: 700;
-  opacity: 1;
-  text-decoration: underline;
-}*/
 
 /* Main Container */
 .main-container {
@@ -277,6 +229,14 @@ body {
   margin-bottom: 15px;
 }
 
+.env-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  margin-bottom: 15px;
+}
+
 /* Shared Card Styling */
 .card {
   background-color: #ffffff;
@@ -307,7 +267,7 @@ body {
   border-bottom: 1px solid #d5dce4;
   padding-bottom: 6px;
   padding-left: 14px;
-  padding-right: 75px;
+  padding-right: 14px;
 }
 
 .summary-header h2 {
@@ -373,14 +333,6 @@ body {
   font-size: 0.82rem;
 }
 
-#shared-supplies-list,
-#chore-tasks-container {
-  flex: none;            
-  height: 135px;         
-  overflow-y: auto;      
-  padding-right: 6px;
-}
-
 /* Bottom Two-Column Grid */
 .bottom-grid {
   display: grid;
@@ -390,11 +342,24 @@ body {
 
 .panel-card {
   padding: 24px 28px;
-  min-height: 255px;
+  min-height: auto;
   display: flex;
   flex-direction: column;
 }
 
+#chore-tasks-container {
+  flex: none;
+  height: 112px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+#shared-supplies-list {
+  flex: none;
+  height: 162px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
 .panel-header {
   display: flex;
   justify-content: space-between;
@@ -703,7 +668,8 @@ body {
   margin-right: 0;
 }
 
-/* ---------- Chores ---------- */
+
+/* Chores */
 .chore-row {
   display: grid;
   grid-template-columns: 1.4fr 1fr 0.8fr 24px;
@@ -766,7 +732,7 @@ body {
   font-weight: 700;
 }
 
-/* ---------- Chores: week navigation, day dots, sub-lines ---------- */
+/* Chores: week navigation, day dots, sub-lines */
 .week-nav {
   display: flex;
   align-items: center;
@@ -836,4 +802,66 @@ body {
   border-radius: 50%;
   background-color: #2c4c76;
   color: #ffffff;
+}
+
+/* crosses text when checkboxes are ticked */
+.to-buy-item input:checked + span,
+.todo-item input:checked + span {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+/* Pulsing green dot for live sensor badge */
+.sensor-badge.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #e6fffa;
+  color: #234e52;
+}
+
+.sensor-badge.live::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Toast Notification */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+}
+
+.toast {
+  background-color: #2e4e78;
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  animation: slideUp 0.25s ease;
+}
+
+.toast.error {
+  background-color: #c53030;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }

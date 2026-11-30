@@ -10,42 +10,61 @@
 <body>
 
   <!-- Navigation Bar -->
- <div id="navbar-placeholder"></div>
+  <div id="navbar-placeholder"></div>
 
   <!-- Main Reports Content -->
   <main class="reports-container">
-    
-    <!-- Two-Column Reports Section -->
-    <section class="reports-board">
-      <div class="reports-headers">
-        <div class="category-header">
-          <h2>Repair Requests</h2>
-        </div>
-        <div class="category-header">
-          <h2>Community Complaints</h2>
-        </div>
-      </div>
 
-      <div class="reports-columns">
+    <!-- Top Page Header -->
+    <div class="page-header">
+      <div>
+        <h1>My Tickets</h1>
+        <p class="page-subtitle">Track and manage your repair requests and community reports.</p>
+      </div>
+      <button type="button" class="btn-new-report" id="btn-new-report" onclick="window.location.href='/repairTicket'">
+        + New report
+      </button>
+    </div>
+
+    <!-- Two-Column Card Layout (Matches Home Dashboard) -->
+    <section class="reports-columns">
+
+      <!-- Left Card: Repair Requests -->
+      <div class="ticket-column-card">
+        <div class="column-header">
+          <div class="column-title-group">
+            <span class="column-dot repair-dot"></span>
+            <h2>Repair Requests</h2>
+          </div>
+          <span class="ticket-count" id="repair-count">0</span>
+        </div>
+
         <div class="report-list" id="maintenance-reports-list">
           <!-- JS will populate Maintenance reports here -->
         </div>
+      </div>
+
+      <!-- Right Card: Community Complaints -->
+      <div class="ticket-column-card">
+        <div class="column-header">
+          <div class="column-title-group">
+            <span class="column-dot community-dot"></span>
+            <h2>Community Complaints</h2>
+          </div>
+          <span class="ticket-count" id="community-count">0</span>
+        </div>
+
         <div class="report-list" id="community-reports-list">
-          <!-- JS will populate Community & House Rules reports here -->
+          <!-- JS will populate Community reports here -->
         </div>
       </div>
-    </section>
 
-    <!-- Bottom Action Button -->
-    <div class="reports-footer">
-      <button type="button" class="btn-new-report" id="btn-new-report" onclick="window.location.href='/repairTicket'">
-  + New report
-</button>
-    </div>
+    </section>
 
   </main>
 
+  <div id="toast-container" class="toast-container"></div>
 
-<script src="/static/script.js"></script>
+  <script src="/static/script.js"></script>
 </body>
 </html>

@@ -55,22 +55,15 @@
       <!-- JS will append message bubbles here -->
       <div class="chat-messages" id="chat-messages"></div>
 
-      <form class="chat-input-area" id="chat-form">
-        <input
-          type="text"
-          id="chat-input"
-          placeholder="Send a message..."
-          autocomplete="off"
-          required
-        />
-        <button type="submit" class="btn-send" id="btn-send-message" aria-label="Send message">➤</button>
-          </svg>
-        </button>
-      </form>
+<form class="chat-input-area" id="chat-form">
+  <input type="text" id="chat-input" placeholder="Send a message..." autocomplete="off" required />
+  <button type="submit" class="btn-send" id="btn-send-message" aria-label="Send message">➤</button>
+</form>
     </aside>
 
   </main>
 
 <script src="/static/script.js"></script>
+<div id="toast-container" class="toast-container"></div>
 </body>
 </html>

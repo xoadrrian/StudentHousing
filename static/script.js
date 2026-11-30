@@ -1,9 +1,30 @@
-// Wait until the HTML page is fully loaded before running any code
 document.addEventListener("DOMContentLoaded", () => {
 
  
+  // TOAST NOTIFICATIONS
+
+  function showToast(message, isError = false) {
+    let container = document.getElementById("toast-container");
+    if (!container) {
+      container = document.createElement("div");
+      container.id = "toast-container";
+      container.className = "toast-container";
+      document.body.appendChild(container);
+    }
+
+    const toast = document.createElement("div");
+    toast.className = isError ? "toast error" : "toast";
+    toast.textContent = message;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+      toast.remove();
+    }, 3000);
+  }
+
+
   // NAVIGATION BAR
-  
+
   const navPlaceholder = document.getElementById("navbar-placeholder");
   if (navPlaceholder) {
     const currentPage = window.location.pathname;
@@ -15,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "/communityComplaint"
     ].includes(currentPage);
 
-    // Takes logged-in user info 
+    // Takes logged-in user info
     const userName = localStorage.getItem("bv_user_name") || "user-name";
     const userRole = localStorage.getItem("bv_user_role") || "user-role";
 
@@ -57,10 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-
-
-
-  //  Get existing tickets from browser memory (or an empty list if none exist yet)
+  // Get existing tickets from browser memory (or an empty list if none exist yet)
   function getTickets() {
     const saved = localStorage.getItem("bv_tickets");
     return saved ? JSON.parse(saved) : [];
@@ -73,63 +91,52 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("bv_tickets", JSON.stringify(tickets));
   }
 
-  
+
   // 1. LOGIC FOR TICKET FORM 1 (REPAIR REQUEST)
 
   const maintenanceForm = document.getElementById("maintenance-form");
 
-if (maintenanceForm) {
-  maintenanceForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  if (maintenanceForm) {
+    maintenanceForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-    const formData = new FormData();
+      const formData = new FormData();
+      formData.append("title", document.getElementById("title").value);
+      formData.append("description", document.getElementById("description").value);
 
-    formData.append(
-      "title",
-      document.getElementById("title").value
-    );
-
-    formData.append(
-      "description",
-      document.getElementById("description").value
-    );
-
-    const imageFile =
-    document.getElementById("image").files[0];
-
-console.log("Image file:", imageFile);
-
-if (imageFile) {
-    console.log("Appending image:", imageFile.name);
-    formData.append("image", imageFile);
-}
-
-    try {
-      const response = await fetch("/tickets/submit", {
-        method: "POST",
-        body: formData
-      });
-
-      if (response.ok) {
-        alert("Ticket submitted successfully");
-        window.location.href = "/myTickets";
-      } else {
-        alert("Ticket submission failed");
+      const imageFile = document.getElementById("image").files[0];
+      if (imageFile) {
+        formData.append("image", imageFile);
       }
-    } catch (error) {
-      console.error(error);
-      alert("An error occurred");
-    }
-  });
-}
 
- 
+      try {
+        const response = await fetch("/tickets/submit", {
+          method: "POST",
+          body: formData
+        });
+
+        if (response.ok) {
+          showToast("Ticket submitted successfully");
+          setTimeout(() => {
+            window.location.href = "/myTickets";
+          }, 900);
+        } else {
+          showToast("Ticket submission failed", true);
+        }
+      } catch (error) {
+        console.error(error);
+        showToast("An error occurred while submitting", true);
+      }
+    });
+  }
+
+
   // 2. LOGIC FOR TICKET FORM 2 (COMMUNITY)
 
   const communityForm = document.getElementById("community-form");
   if (communityForm) {
     communityForm.addEventListener("submit", (event) => {
-      event.preventDefault(); // Stop the page from reloading
+      event.preventDefault();
 
       const title = document.getElementById("title").value;
       const description = document.getElementById("description").value;
@@ -143,13 +150,16 @@ if (imageFile) {
       };
 
       saveTicket(ticket);
-      window.location.href = "/myTickets"; // Go to My Tickets page
+      showToast("Complaint submitted successfully");
+      setTimeout(() => {
+        window.location.href = "/myTickets";
+      }, 900);
     });
   }
 
-  
+
   // 3. LOGIC FOR MY TICKETS PAGE (DISPLAYING)
- 
+
   const maintenanceList = document.getElementById("maintenance-reports-list");
   const communityList = document.getElementById("community-reports-list");
 
@@ -157,33 +167,36 @@ if (imageFile) {
     const tickets = getTickets();
 
     tickets.forEach((ticket) => {
-      // Create a clickable card for each ticket
       const ticketCard = document.createElement("div");
       ticketCard.className = "report-item";
-      ticketCard.style.cursor = "pointer";
       ticketCard.innerHTML = `
         <h3>${ticket.title}</h3>
         <p>${ticket.description}</p>
       `;
 
-      // Optional: When clicked, remember which ticket was clicked and open details page
       ticketCard.addEventListener("click", () => {
         localStorage.setItem("selected_ticket_id", ticket.id);
-        window.location.href = "/ticketDetails"; // Matches your filename
+        window.location.href = "/ticketDetails";
       });
 
-      // Put the ticket into the right column
       if (ticket.category === "Repair Request") {
         maintenanceList.appendChild(ticketCard);
       } else {
         communityList.appendChild(ticketCard);
       }
     });
+
+    if (!maintenanceList.children.length) {
+      maintenanceList.innerHTML = `<p class="empty-note">No repair requests yet.</p>`;
+    }
+    if (!communityList.children.length) {
+      communityList.innerHTML = `<p class="empty-note">No community complaints yet.</p>`;
+    }
   }
 
-  // ==========================================
-  // LOGIC FOR TICKET DETAILS PAGE
-  // ==========================================
+
+  // 4. LOGIC FOR TICKET DETAILS & CHAT PANEL
+  
   const detailsContent = document.getElementById("ticket-details-content");
   if (detailsContent) {
     const selectedId = Number(localStorage.getItem("selected_ticket_id"));
@@ -202,15 +215,48 @@ if (imageFile) {
         imgSection.classList.remove("hidden");
       }
     }
+
+    // Chat Panel Logic
+    const chatForm = document.getElementById("chat-form");
+    const chatMessages = document.getElementById("chat-messages");
+    const chatKey = `bv_chat_${selectedId}`;
+
+    function renderMessages() {
+      const saved = JSON.parse(localStorage.getItem(chatKey) || "[]");
+      if (!saved.length) {
+        chatMessages.innerHTML = `<p class="empty-note">No messages yet. Start the conversation below.</p>`;
+        return;
+      }
+      chatMessages.innerHTML = saved
+        .map((msg) => `<div class="chat-bubble ${msg.sender}">${msg.text}</div>`)
+        .join("");
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    if (chatForm && chatMessages) {
+      renderMessages();
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("chat-input");
+        const text = input.value.trim();
+        if (!text) return;
+
+        const saved = JSON.parse(localStorage.getItem(chatKey) || "[]");
+        saved.push({ sender: "mine", text });
+        localStorage.setItem(chatKey, JSON.stringify(saved));
+        input.value = "";
+        renderMessages();
+      });
+    }
   }
 
-// ==========================================
-  // ROOM ENVIRONMENT (live sensor data)
-  // ==========================================
-    const envTemp = document.getElementById("env-temp");
+  
+  // 5. ROOM ENVIRONMENT (LIVE SENSOR DATA)
+
+  const envTemp = document.getElementById("env-temp");
   if (envTemp) {
     const liveBadge = document.getElementById("sensor-live-status");
-    const MAX_AGE_MINUTES = 10; // Data older than 5 minutes = Outdated
+    const MAX_AGE_MINUTES = 10;
 
     function setStatus(id, level, text) {
       const el = document.getElementById(id);
@@ -223,7 +269,7 @@ if (imageFile) {
       if (!liveBadge) return;
       if (isLive) {
         liveBadge.className = "sensor-badge live";
-        liveBadge.textContent = "● Current status";
+        liveBadge.textContent = "Current status";
       } else {
         liveBadge.className = "sensor-badge outdated";
         liveBadge.textContent = "Outdated status";
