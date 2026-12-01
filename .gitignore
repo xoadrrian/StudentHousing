@@ -6,3 +6,10 @@ local.db
 
 # Local handoff notes (do not commit)
 HANDOFF.md
+
+# Tests stay local, not in the group repo
+tests/
+pytest.ini
+
+# Claude Code local files
+.claude/
