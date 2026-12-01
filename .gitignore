@@ -13,3 +13,16 @@ pytest.ini
 
 # Claude Code local files
 .claude/
+
+# Local env variants (keep the example file)
+.env.*
+!.env.example
+
+# Other virtualenv name, compiled Python, test cache
+venv/
+*.py[cod]
+.pytest_cache/
+
+# Other local SQLite files
+*.sqlite
+*.sqlite3
