@@ -31,14 +31,11 @@ This is the EN11 group 1 GitHub repo for our project - Website for student housi
    You'll see `(.venv)` in the terminal.
    and VS Code activates it automatically in every new terminal.
 
-5. **Install the packages.**
+5. **Install the packages** from the project root using the selected `.venv` interpreter:
 
-   pip install fastapi uvicorn sqlalchemy psycopg2-binary python-dotenv
+   python -m pip install -r requirements.txt
 
-   - `fastapi`: the web framework
-   - `uvicorn`: runs the server
-   - `sqlalchemy` + `psycopg2-binary`: talk to the database
-   - `python-dotenv`: reads `.env`
+   This installs all project dependencies, including `paho-mqtt` for MQTT support.
 
 6. **Create the `.env` file** in the main folder with the link the team sends you:
    Will be sent later
