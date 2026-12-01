@@ -40,6 +40,12 @@ This is the EN11 group 1 GitHub repo for our project - Website for student housi
 6. **Create the `.env` file** in the main folder with the link the team sends you:
    Will be sent later
 
+   The `.env` also needs a `SECRET_KEY` (used to sign login sessions), or the app won't start. Generate one with:
+
+   python -c "import secrets; print(secrets.token_hex(32))"
+
+   and add it to `.env` as `SECRET_KEY=<the value>`.
+
 ## Working together
 
 1. **Pull first:** In GitHub Desktop, click *Fetch origin → Pull origin* to get the latest changes.

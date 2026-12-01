@@ -18,7 +18,9 @@ load_dotenv()
 router = APIRouter()
 templates = Jinja2Templates(directory="templates")
 
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-secret-change-me-before-hosting-0000")
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY is missing. Add it to your .env file (see README).")
 ALGORITHM = "HS256"
 SESSION_HOURS = 8
 COOKIE_NAME = "session"
