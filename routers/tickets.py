@@ -1,12 +1,24 @@
+import os
 from datetime import datetime
-from pathlib import Path
 
+from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, Form, File, UploadFile
 from sqlalchemy.orm import Session
+from supabase import create_client
 
 from database import get_db
 from models import Role, User, Ticket, TicketPhoto
 from routers.auth import require_role
+
+load_dotenv()
+
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_ANON_KEY")
+
+supabase = create_client(
+    SUPABASE_URL,
+    SUPABASE_KEY
+)
 
 router = APIRouter(prefix="/tickets", tags=["Tickets"])
 
@@ -32,34 +44,36 @@ def submit_ticket(
     db.commit()
     db.refresh(ticket)
 
-    print("Image object:", image)
-
     if image and image.filename:
 
-        print("Image filename:", image.filename)
-        
-        upload_dir = Path("uploads")
-        upload_dir.mkdir(exist_ok=True)
-
-        file_path = upload_dir / f"{ticket.id}_{image.filename}"
-
-        with open(file_path, "wb") as buffer:
-            buffer.write(image.file.read())
-
-        photo = TicketPhoto(
-            ticket_id=ticket.id,
-            storage_path=str(file_path),
-            uploaded_at=datetime.utcnow(),
+        safe_filename = (
+            image.filename
+            .replace(" ", "_")
+            .replace("(", "")
+            .replace(")", "")
         )
 
-        db.add(photo)
-        db.commit()
+        storage_name = f"public/{ticket.id}_{safe_filename}"
 
-    return {
-        "message": "Ticket submitted successfully",
-        "ticket_id": ticket.id,
-        "tenant_id": str(ticket.tenant_id),
-        "title": ticket.title,
-        "description": ticket.description,
-        "status": ticket.status,
-    }
+        file_bytes = image.file.read()
+
+        try:
+
+            result = supabase.storage.from_("ticket-photos").upload(
+                storage_name,
+                file_bytes
+            )
+
+            photo = TicketPhoto(
+                ticket_id=ticket.id,
+                storage_path=storage_name,
+                uploaded_at=datetime.utcnow(),
+            )
+
+            db.add(photo)
+            db.commit()
+
+        except Exception as e:
+
+            print("UPLOAD ERROR:", e)
+            raise
