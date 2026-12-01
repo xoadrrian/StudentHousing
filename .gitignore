@@ -13,3 +13,5 @@ pytest.ini
 
 # Claude Code local files
 .claude/
+
+user.txt

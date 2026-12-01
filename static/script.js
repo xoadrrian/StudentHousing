@@ -22,7 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 3000);
   }
 
-
   // NAVIGATION BAR
 
   const navPlaceholder = document.getElementById("navbar-placeholder");
@@ -127,6 +126,33 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+const imageInput = document.getElementById("image");
+const imagePreview = document.getElementById("image-preview");
+
+if (imageInput && imagePreview) {
+
+    imageInput.addEventListener("change", () => {
+
+        const file = imageInput.files[0];
+
+        if (file) {
+
+            const imageUrl =
+                URL.createObjectURL(file);
+
+            imagePreview.src = imageUrl;
+            imagePreview.style.display = "block";
+
+        } else {
+
+            imagePreview.style.display = "none";
+
+        }
+
+    });
+
+}
 
 
   // 2. LOGIC FOR TICKET FORM 2 (COMMUNITY)
