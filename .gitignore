@@ -26,3 +26,6 @@ venv/
 # Other local SQLite files
 *.sqlite
 *.sqlite3
+
+# Local test account list (do not commit)
+user_table.md
