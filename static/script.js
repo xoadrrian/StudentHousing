@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const userName = navPlaceholder.dataset.name;
     const userRole = navPlaceholder.dataset.role;
 
-    // Automatically generate initials (e.g., "Alexandra G." -> "AG")
+    // Automatically generate initials
     const initials = userName
       .split(" ")
       .map(part => part[0])
@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-  // Get existing tickets from browser memory (or an empty list if none exist yet)
+  // Get existing tickets from browser memory
   function getTickets() {
     const saved = localStorage.getItem("bv_tickets");
     return saved ? JSON.parse(saved) : [];

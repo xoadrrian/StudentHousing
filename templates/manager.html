@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BV Housing - Tickets</title>
   <link rel="stylesheet" href="../static/manager.css" />
+  <link rel="stylesheet" href="/static/myTickets.css" />
 </head>
 <body>
 
@@ -14,7 +15,7 @@
       
       <!-- Left: Brand & Log Out -->
       <div class="nav-left">
-        <a href="/" class="brand">BV Housing</a>
+        <a class="brand">BV Housing</a>
         <form method="post" action="/logout" class="logout-form">
           <button type="submit" class="nav-logout">Log out</button>
         </form>
@@ -34,35 +35,48 @@
   <main class="reports-container">
 
     <!-- Greeting Header -->
-    <section class="welcome-section">
-      <h1>Hello, <span id="user-name">{{ user.first_name }}</span>!</h1>
-      <p class="subtitle">This are the current tickets:</p>
-    </section>
+    <div class="page-header">
+      <div>
+        <h1>Hello, <span id="user-name">{{ user.first_name }}</span>!</h1>
+        <p class="page-subtitle">Review and manage all resident repair requests and community complaints.</p>
+      </div>
+    </div>
     
-    <!-- Two-Column Tickets Section -->
-    <section class="reports-board">
-      <div class="reports-headers">
-        <div class="category-header">
-          <h2>Repair Requests</h2>
+    <!-- Two-Column Card Layout -->
+    <section class="reports-columns">
+
+      <!-- Left Card: Repair Requests -->
+      <div class="ticket-column-card">
+        <div class="column-header">
+          <div class="column-title-group">
+            <span class="column-dot repair-dot"></span>
+            <h2>Repair Requests</h2>
+          </div>
+          <span class="ticket-count" id="repair-count">0</span>
         </div>
-        <div class="category-header">
-          <h2>Community Complaints</h2>
-        </div>
+
+        <div class="report-list" id="maintenance-reports-list"> </div>
       </div>
 
-      <div class="reports-columns">
-        <div class="report-list" id="maintenance-reports-list">
-          <!-- JS -->
+      <!-- Right Card: Community Complaints -->
+      <div class="ticket-column-card">
+        <div class="column-header">
+          <div class="column-title-group">
+            <span class="column-dot community-dot"></span>
+            <h2>Community Complaints</h2>
+          </div>
+          <span class="ticket-count" id="community-count">0</span>
         </div>
-        <div class="report-list" id="community-reports-list">
-          <!-- JS  -->
-        </div>
+
+        <div class="report-list" id="community-reports-list"></div>
       </div>
+
     </section>
 
   </main>
 
-  <script src="/static/script.js"></script>
   <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/script.js"></script>
 </body>
 </html>

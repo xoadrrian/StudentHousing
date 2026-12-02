@@ -70,31 +70,6 @@ body {
   text-decoration: underline;
 }
 
-/* Center: Page name 
-.nav-links {
-  display: flex;
-  gap: 48px;
-}
-
-.nav-link {
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 400;
-  opacity: 0.9;
-  padding-bottom: 4px;
-  transition: opacity 0.2s ease;
-}
-
-.nav-link:hover {
-  opacity: 1;
-}
-
-.nav-link.active {
-  font-weight: 700;
-  opacity: 1;
-  border-bottom: 2px solid #ffffff;
-}*/
 
 /* Right: Role Badge, Avatar & Name */
 .nav-user {

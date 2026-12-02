@@ -15,8 +15,6 @@ body {
 }
 
 
-
-  /* TOP NAVIGATION BAR */
 .navbar {
   background-color: #2e4e78;
   color: #ffffff;
@@ -108,92 +106,29 @@ body {
   color: #ffffff;
 }
 
-
-
-/* MAIN CONTAINER & GREETING HEADER */
-.worker-container {
-  flex: 1;
-  width: 100%;
-  max-width: 1060px;
-  margin: 0 auto;
-  padding: 42px 24px 60px;
-}
-
-.welcome-section {
-  border-bottom: 1px solid #cbd3de;
-  padding-bottom: 14px;
-  margin-bottom: 28px;
-}
-
-.welcome-section h1 {
-  font-size: 1.85rem;
+.column-header h2 {
+  font-size: 1.15rem;
   font-weight: 700;
   color: #2c4c76;
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  font-size: 0.95rem;
-  color: #2c4c76;
 }
 
 
-
-
-/* SINGLE UNIFIED TICKET CARDS GRID */
-.tasks-grid {
+.worker-tasks-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 28px 48px;
-  padding: 0 24px;
+  gap: 14px;
 }
 
-.report-item {
-  background-color: #ffffff;
-  border: 1px solid #e0e4e8;
-  border-left: 4px solid #2e4e78;
-  border-radius: 8px;
-  padding: 20px 24px;
-  min-height: 115px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+.worker-tasks-grid .empty-state {
+  grid-column: 1 / -1;
 }
 
-.report-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
-  border-color: #cbd5e0;
-}
-
-.report-item h3 {
-  margin: 0 0 8px 0;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #2c4c76;
-}
-
-.report-item p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: #4a5568;
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* RESPONSIVE ADJUSTMENTS */
 @media (max-width: 720px) {
   .navbar {
     padding: 0 20px;
   }
 
-  .tasks-grid {
+  .worker-tasks-grid {
     grid-template-columns: 1fr;
-    padding: 0;
   }
 }

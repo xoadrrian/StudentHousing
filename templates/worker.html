@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BV Housing - Worker Tasks</title>
   <link rel="stylesheet" href="/static/worker.css" />
+  <link rel="stylesheet" href="/static/myTickets.css" />
 </head>
 <body>
 
@@ -31,21 +32,32 @@
   </header>
 
   <!-- Main Worker Feed Content -->
-  <main class="worker-container">
+  <main class="reports-container">
 
-    <!-- Greeting Header with Bottom Divider -->
-    <section class="welcome-section">
-      <h1>Hi, <span id="user-name">{{ user.first_name }}</span>!</h1>
-      <p class="subtitle">Your current repair tasks:</p>
-    </section>
+    <!-- Greeting Header -->
+    <div class="page-header">
+      <div>
+        <h1>Hi, <span id="user-name">{{ user.first_name }}</span>!</h1>
+        <p class="page-subtitle">Here are the repair tasks assigned to you.</p>
+      </div>
+    </div>
 
-    <!-- Tickets Section -->
-    <section class="tasks-grid" id="worker-tickets-list">
+    <!-- Column for Worker Tasks -->
+    <section class="ticket-column-card">
+      <header class="column-header">
+        <span class="column-dot repair-dot"></span>
+        <h2>My Assigned Tasks</h2>
+        <span class="ticket-count" id="worker-count">0</span>
+      </header>
+
+      <div class="report-list worker-tasks-grid" id="worker-tickets-list">
+      </div>
     </section>
 
   </main>
 
-  <script src="/static/script.js"></script>
   <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/script.js"></script>
 </body>
 </html>
