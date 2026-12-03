@@ -88,6 +88,29 @@ def submit_ticket(
         "status": ticket.status,
     }
 
+@router.get("/mine")
+def get_my_tickets(
+    user: User = Depends(require_role(Role.tenant)),
+    db: Session = Depends(get_db),
+):
+    tickets = (
+        db.query(Ticket)
+        .filter(Ticket.tenant_id == user.id)
+        .order_by(Ticket.created_at.desc())
+        .all()
+    )
+
+    return [
+        {
+            "id": ticket.id,
+            "title": ticket.title,
+            "description": ticket.description,
+            "status": ticket.status,
+            "created_at": ticket.created_at.isoformat(),
+        }
+        for ticket in tickets
+    ]
+
 
 @router.get("/{ticket_id}")
 def get_ticket_details(
