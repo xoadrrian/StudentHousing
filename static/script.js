@@ -157,29 +157,84 @@ if (imageInput && imagePreview) {
 
   // 2. LOGIC FOR TICKET FORM 2 (COMMUNITY)
 
-  const communityForm = document.getElementById("community-form");
-  if (communityForm) {
-    communityForm.addEventListener("submit", (event) => {
-      event.preventDefault();
+const communityForm =
+    document.getElementById("community-form");
 
-      const title = document.getElementById("title").value;
-      const description = document.getElementById("description").value;
+if (communityForm) {
 
-      const ticket = {
-        id: Date.now(),
-        title: title,
-        description: description,
-        category: "Community Complaint",
-        image: ""
-      };
+    communityForm.addEventListener(
+        "submit",
+        async (event) => {
 
-      saveTicket(ticket);
-      showToast("Complaint submitted successfully");
-      setTimeout(() => {
-        window.location.href = "/myTickets";
-      }, 900);
-    });
-  }
+            event.preventDefault();
+
+            const title =
+                document.getElementById("title").value;
+
+            const description =
+                document.getElementById("description").value;
+
+            const formData =
+                new FormData();
+
+            formData.append(
+                "title",
+                title
+            );
+
+            formData.append(
+                "description",
+                description
+            );
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/tickets/submit",
+                        {
+                            method: "POST",
+                            body: formData
+                        }
+                    );
+
+                if (response.ok) {
+
+                    showToast(
+                        "Complaint submitted successfully"
+                    );
+
+                    setTimeout(() => {
+
+                        window.location.href =
+                            "/myTickets";
+
+                    }, 900);
+
+                } else {
+
+                    showToast(
+                        "Complaint submission failed",
+                        true
+                    );
+
+                }
+
+            } catch (error) {
+
+                console.error(error);
+
+                showToast(
+                    "An error occurred while submitting",
+                    true
+                );
+
+            }
+
+        }
+    );
+
+}
 
 
   // 3. LOGIC FOR MY TICKETS PAGE (DISPLAYING)
@@ -187,10 +242,13 @@ if (imageInput && imagePreview) {
   const maintenanceList = document.getElementById("maintenance-reports-list");
   const communityList = document.getElementById("community-reports-list");
 
-  if (maintenanceList && communityList) {
-    const tickets = getTickets();
+if (maintenanceList && communityList) {
 
-    tickets.forEach((ticket) => {
+    fetch("/tickets/mine")
+        .then(response => response.json())
+        .then(tickets => {
+
+            tickets.forEach((ticket) => {
       const ticketCard = document.createElement("div");
       ticketCard.className = "report-item";
       ticketCard.innerHTML = `
@@ -203,42 +261,74 @@ if (imageInput && imagePreview) {
         window.location.href = "/ticketDetails";
       });
 
-      if (ticket.category === "Repair Request") {
-        maintenanceList.appendChild(ticketCard);
-      } else {
-        communityList.appendChild(ticketCard);
-      }
+      maintenanceList.appendChild(ticketCard);
     });
 
-    if (!maintenanceList.children.length) {
-      maintenanceList.innerHTML = `<p class="empty-note">No repair requests yet.</p>`;
-    }
-    if (!communityList.children.length) {
-      communityList.innerHTML = `<p class="empty-note">No community complaints yet.</p>`;
-    }
-  }
+            if (!maintenanceList.children.length) {
+                maintenanceList.innerHTML =
+                    `<p class="empty-note">No repair requests yet.</p>`;
+            }
+
+            if (!communityList.children.length) {
+                communityList.innerHTML =
+                    `<p class="empty-note">No community complaints yet.</p>`;
+            }
+
+        })
+        .catch(error => {
+            console.error("Could not load tickets:", error);
+        });
+}
 
 
   // 4. LOGIC FOR TICKET DETAILS & CHAT PANEL
   
-  const detailsContent = document.getElementById("ticket-details-content");
-  if (detailsContent) {
-    const selectedId = Number(localStorage.getItem("selected_ticket_id"));
-    const tickets = getTickets();
-    const ticket = tickets.find((t) => t.id === selectedId);
+const detailsContent =
+    document.getElementById("ticket-details-content");
 
-    if (ticket) {
-      document.getElementById("ticket-title").textContent = ticket.title;
-      document.getElementById("ticket-category").textContent = ticket.category;
-      document.getElementById("ticket-description").textContent = ticket.description;
+if (detailsContent) {
 
-      if (ticket.image) {
-        const imgSection = document.getElementById("ticket-image-section");
-        const imgTag = document.getElementById("ticket-image");
-        imgTag.src = ticket.image;
-        imgSection.classList.remove("hidden");
-      }
-    }
+    const selectedId =
+        Number(localStorage.getItem("selected_ticket_id"));
+
+    fetch(`/tickets/${selectedId}`)
+        .then(response => response.json())
+        .then(ticket => {
+
+            document.getElementById("ticket-title")
+                .textContent = ticket.title;
+
+            document.getElementById("ticket-description")
+                .textContent = ticket.description;
+
+            document.getElementById("ticket-category")
+                .textContent = ticket.status;
+
+            if (ticket.photo_path) {
+
+                const imgSection =
+                    document.getElementById("ticket-image-section");
+
+                const imgTag =
+                    document.getElementById("ticket-image");
+
+                imgTag.src = ticket.photo_path;
+
+                imgSection.classList.remove("hidden");
+
+            }
+
+        })
+        .catch(error => {
+
+            console.error(
+                "Could not load ticket details",
+                error
+            );
+
+        });
+
+}
 
     // Chat Panel Logic
     const chatForm = document.getElementById("chat-form");
@@ -248,12 +338,18 @@ if (imageInput && imagePreview) {
     function renderMessages() {
       const saved = JSON.parse(localStorage.getItem(chatKey) || "[]");
       if (!saved.length) {
-        chatMessages.innerHTML = `<p class="empty-note">No messages yet. Start the conversation below.</p>`;
+       chatMessages.innerHTML =
+    `<p class="empty-note">
+        No messages yet. Start the conversation below.
+     </p>`; 
         return;
       }
       chatMessages.innerHTML = saved
-        .map((msg) => `<div class="chat-bubble ${msg.sender}">${msg.text}</div>`)
-        .join("");
+    .map(
+        (msg) =>
+            `<div class="chat-bubble ${msg.sender}">${msg.text}</div>`
+    )
+    .join("");
       chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 

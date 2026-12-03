@@ -1,5 +1,6 @@
 import os
 from datetime import datetime
+from fastapi import HTTPException
 
 from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, Form, File, UploadFile
@@ -77,3 +78,69 @@ def submit_ticket(
 
             print("UPLOAD ERROR:", e)
             raise
+
+    return {
+        "message": "Ticket submitted successfully",
+        "ticket_id": ticket.id,
+        "tenant_id": str(ticket.tenant_id),
+        "title": ticket.title,
+        "description": ticket.description,
+        "status": ticket.status,
+    }
+
+
+@router.get("/{ticket_id}")
+def get_ticket_details(
+    ticket_id: int,
+    user: User = Depends(require_role(Role.tenant)),
+    db: Session = Depends(get_db),
+):
+    ticket = (
+        db.query(Ticket)
+        .filter(
+            Ticket.id == ticket_id,
+            Ticket.tenant_id == user.id
+        )
+        .first()
+    )
+
+    if not ticket:
+        raise HTTPException(
+            status_code=404,
+            detail="Ticket not found"
+        )
+
+    photo = (
+        db.query(TicketPhoto)
+        .filter(TicketPhoto.ticket_id == ticket.id)
+        .first()
+    )
+
+    photo_url = None
+
+    if photo:
+
+        signed = (
+            supabase.storage
+            .from_("ticket-photos")
+            .create_signed_url(
+                photo.storage_path,
+                3600,
+            )
+        )
+
+        print("SIGNED URL:", signed)
+
+        photo_url = (
+            signed.get("signedURL")
+            or signed.get("signed_url")
+        )
+
+    return {
+        "id": ticket.id,
+        "title": ticket.title,
+        "description": ticket.description,
+        "status": ticket.status,
+        "created_at": ticket.created_at.isoformat(),
+        "photo_url": photo_url,
+    }
