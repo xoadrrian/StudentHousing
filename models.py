@@ -3,7 +3,7 @@ import uuid
 from datetime import date, datetime
 from decimal import Decimal
 
-from sqlalchemy import BigInteger, Date, DateTime, ForeignKey, Integer, Numeric, Text, Uuid
+from sqlalchemy import BigInteger, Date, DateTime, ForeignKey, Integer, Numeric, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
@@ -19,9 +19,9 @@ class User(Base):
     __tablename__ = "users"
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)
-    first_name: Mapped[str] = mapped_column(Text)
-    last_name: Mapped[str] = mapped_column(Text)
-    email: Mapped[str] = mapped_column(Text, unique=True)
+    first_name: Mapped[str] = mapped_column(String(50))
+    last_name: Mapped[str] = mapped_column(String(50))
+    email: Mapped[str] = mapped_column(String(254), unique=True)
 
     tenant: Mapped["Tenant | None"] = relationship(back_populates="user", lazy="selectin")
     manager: Mapped["Manager | None"] = relationship(back_populates="user", lazy="selectin")
@@ -80,9 +80,9 @@ class Ticket(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     tenant_id: Mapped[uuid.UUID] = mapped_column(Uuid)
     worker_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
-    title: Mapped[str] = mapped_column(Text)
-    description: Mapped[str] = mapped_column(Text)
-    status: Mapped[str] = mapped_column(Text)
+    title: Mapped[str] = mapped_column(String(100))
+    description: Mapped[str] = mapped_column(String(2000))
+    status: Mapped[str] = mapped_column(String(20))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 class TicketPhoto(Base):
@@ -90,7 +90,7 @@ class TicketPhoto(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     ticket_id: Mapped[int] = mapped_column(ForeignKey("ticket.id"))
-    storage_path: Mapped[str] = mapped_column(Text)
+    storage_path: Mapped[str] = mapped_column(String(255))
     uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     
 
@@ -99,17 +99,17 @@ class Room(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     building_id: Mapped[int] = mapped_column(Integer)
-    number: Mapped[str] = mapped_column(Text)
+    number: Mapped[str] = mapped_column(String(10))
 
 class SupplyItem(Base):
     __tablename__ = "supply_item"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     building_id: Mapped[int] = mapped_column(Integer)
-    name: Mapped[str] = mapped_column(Text)
+    name: Mapped[str] = mapped_column(String(60))
     quantity: Mapped[int] = mapped_column(Integer, default=1)
     responsible_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
-    status: Mapped[str] = mapped_column(Text, default="in_stock")
+    status: Mapped[str] = mapped_column(String(20), default="in_stock")
     members: Mapped[list["SupplyItemMember"]] = relationship(
         order_by="SupplyItemMember.position",
         cascade="all, delete-orphan",
@@ -129,8 +129,8 @@ class Chore(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     building_id: Mapped[int] = mapped_column(Integer)
-    title: Mapped[str] = mapped_column(Text)
-    weekdays: Mapped[str] = mapped_column(Text, default="")
+    title: Mapped[str] = mapped_column(String(60))
+    weekdays: Mapped[str] = mapped_column(String(20), default="")
     
     members: Mapped[list["ChoreMember"]] = relationship(
         order_by="ChoreMember.position",
