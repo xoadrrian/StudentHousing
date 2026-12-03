@@ -328,7 +328,7 @@ if (detailsContent) {
 
         });
 
-}
+
 
     // Chat Panel Logic
     const chatForm = document.getElementById("chat-form");
