@@ -6,8 +6,9 @@
   <title>BV Housing - Ticket Details</title>
   <link rel="stylesheet" href="/static/navbar.css" />
   <link rel="stylesheet" href="/static/ticketDetails.css" />
+  <link rel="stylesheet" href="/static/tickets.css" />
 </head>
-<body>
+<body data-page="ticket">
 
   <!-- Navigation Bar -->
  {% include "_navbar.html" %}
@@ -25,7 +26,11 @@
       <div class="details-body" id="ticket-details-content">
         <div class="detail-field">
           <span class="detail-label">Title</span>
-          <p class="detail-value" id="ticket-title"></p>
+          <div class="tk-title-row">
+            <p class="detail-value" id="ticket-title"></p>
+            <span id="ticket-status"></span>
+          </div>
+          <span class="tk-sub" id="ticket-meta"></span>
         </div>
 
         <div class="detail-field">
@@ -43,11 +48,14 @@
           <span class="detail-label">Attached Image</span>
           <img id="ticket-image" src="" alt="Ticket attachment" class="ticket-attachment" />
         </div>
+
+        <!-- Status buttons (only the assigned worker sees them) -->
+        <div class="tk-actions" id="status-actions" hidden></div>
       </div>
     </section>
 
     <!-- Right Card: Chat Panel -->
-    <aside class="card chat-card">
+    <aside class="card chat-card" id="chat-card" hidden>
       <div class="chat-header" id="chat-header">
         <!-- Optional header space matching layout -->
       </div>
@@ -64,6 +72,7 @@
   </main>
 
 <script src="/static/script.js"></script>
+  <script src="/static/tickets.js"></script>
 <div id="toast-container" class="toast-container"></div>
 </body>
 </html>

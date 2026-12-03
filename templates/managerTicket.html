@@ -6,8 +6,9 @@
   <title>BV Housing - Manager Ticket Details</title>
   <link rel="stylesheet" href="/static/navbar.css" />
   <link rel="stylesheet" href="/static/managerTicket.css" />
+  <link rel="stylesheet" href="/static/tickets.css" />
 </head>
-<body>
+<body data-page="manager-ticket">
 
   <!-- Manager Navbar -->
   <header class="navbar">
@@ -24,7 +25,7 @@
       </nav>
 
       <div class="nav-user">
-        <span class="role-badge">{{ user.role or "Manager" }}</span>
+        <span class="role-badge">Manager</span>
         <div class="user-avatar">{{ user.first_name[0] | upper }}</div>
         <span class="user-name">{{ user.first_name }}</span>
       </div>
@@ -44,7 +45,11 @@
       <div class="details-body" id="ticket-details-content">
         <div class="detail-field">
           <span class="detail-label">Title</span>
-          <p class="detail-value" id="ticket-title"></p>
+          <div class="tk-title-row">
+            <p class="detail-value" id="ticket-title"></p>
+            <span id="ticket-status"></span>
+          </div>
+          <span class="tk-sub" id="ticket-meta"></span>
         </div>
 
         <div class="detail-field">
@@ -63,21 +68,35 @@
           <img id="ticket-image" src="" alt="Ticket attachment" class="ticket-attachment" />
         </div>
 
-        <!-- Bottom Worker Assignment Section -->
-        <div class="assign-section">
+        <!-- Status buttons (community complaints) -->
+        <div class="tk-actions" id="status-actions" hidden></div>
+
+        <div class="assign-section" id="assign-section" hidden>
           <label for="assigned-worker" class="assign-label">Assigned Technician</label>
           <div class="select-row">
             <select id="assigned-worker" name="worker_id" class="worker-select">
               <option value="" disabled selected>Select a worker...</option>
-              <!-- JS or Jinja2 populates workers here -->
             </select>
             <span class="dropdown-triangle">&#9660;</span>
+            <button type="button" class="tk-btn primary" id="btn-assign">Assign</button>
           </div>
+        </div>
+
+        <!-- Chat with the tenant (community complaints) -->
+        <div class="manager-chat" id="chat-card" hidden>
+          <div class="chat-header" id="chat-header"></div>
+          <div class="chat-messages" id="chat-messages"></div>
+          <form class="chat-input-area" id="chat-form">
+            <input type="text" id="chat-input" placeholder="Send a message..." autocomplete="off" required />
+            <button type="submit" class="tk-btn primary">Send</button>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
   <script src="/static/script.js"></script>
+  <script src="/static/tickets.js"></script>
+  <div id="toast-container" class="toast-container"></div>
 </body>
 </html>

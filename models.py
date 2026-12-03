@@ -83,7 +83,29 @@ class Ticket(Base):
     title: Mapped[str] = mapped_column(String(100))
     description: Mapped[str] = mapped_column(String(2000))
     status: Mapped[str] = mapped_column(String(20))
+    category: Mapped[str] = mapped_column(String(20), default="repair")  # "repair" or "community"
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Message(Base):
+    __tablename__ = "message"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    ticket_id: Mapped[int] = mapped_column(ForeignKey("ticket.id", ondelete="CASCADE"))
+    sender_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+    body: Mapped[str] = mapped_column(String(2000))
+    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Building(Base):
+    __tablename__ = "building"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    street: Mapped[str] = mapped_column(String(100))
+    city: Mapped[str] = mapped_column(String(60))
+    postal_code: Mapped[str] = mapped_column(String(10))
+    manager_id: Mapped[uuid.UUID] = mapped_column(Uuid)
+
 
 class TicketPhoto(Base):
     __tablename__ = "ticket_photo"

@@ -49,6 +49,9 @@ def repair_ticket(request: Request, user: User = Depends(tenant_only)):
 def manager_home(request: Request, user: User = Depends(require_role(Role.manager))):
     return templates.TemplateResponse(request, "manager.html", {"user": user})
 
+@router.get("/managerTicket")
+def manager_ticket(request: Request, user: User = Depends(require_role(Role.manager))):
+    return templates.TemplateResponse(request, "managerTicket.html", {"user": user})
 
 @router.get("/worker")
 def worker_home(request: Request, user: User = Depends(require_role(Role.worker))):
