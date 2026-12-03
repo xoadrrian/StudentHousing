@@ -18,16 +18,32 @@ body {
   display: none !important;
 }
 
+/* Back button */
+.btn-back {
+  grid-column: 1 / -1;
+  justify-self: start;
+  text-decoration: none;
+  color: #2c4c76;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: opacity 0.2s ease;
+}
+
+.btn-back:hover {
+  opacity: 0.75;
+}
+
 
 /* Main Two-Column Grid */
 .details-container {
   width: 100%;
   max-width: 1120px;
-  margin: 46px auto;
+  margin: 28px auto 46px;
   padding: 0 24px;
   display: grid;
   grid-template-columns: 1.75fr 1fr;
-  gap: 36px;
+  row-gap: 14px;
+  column-gap: 36px;
   align-items: stretch;
 }
 
