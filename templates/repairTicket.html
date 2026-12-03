@@ -38,7 +38,21 @@
 
           <div class="image-upload-group">
             <label for="image" class="import-image-label">📎︎ Import Image</label>
-            <input type="file" id="image" name="image" accept="image/*" class="hidden-file-input" />
+            <input
+              type="file"
+              id="image"
+              name="image"
+              accept="image/*"
+              class="hidden-file-input"
+            />
+            <div class="image-preview-container">
+              <img
+                id="image-preview"
+                src=""
+                alt="Selected image preview"
+                style="display:none; max-width:300px; max-height:300px; margin-top:10px; border-radius:8px;"
+              />
+            </div>
           </div>
 
           <div class="ticket-actions">

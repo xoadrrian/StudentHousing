@@ -14,6 +14,8 @@ pytest.ini
 # Claude Code local files
 .claude/
 
+user.txt
+
 # Local env variants (keep the example file)
 .env.*
 !.env.example
