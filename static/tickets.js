@@ -253,22 +253,39 @@ document.addEventListener("DOMContentLoaded", () => {
         form.hidden = t.chat_closed; // no new messages once the ticket is resolved
       if (header) header.textContent = "Chat with " + t.chat_with + (t.chat_closed ? " (closed)" : "");
 
-      async function loadMessages() {
-        const list = await getJSON(`/tickets/${ticketId}/messages`);
+            let lastSeen = ""; // remembers what is on screen, so we only redraw when something changed
+
+      function bubble(text, mine, footer) {
+        const b = el("div", "chat-bubble " + (mine ? "mine" : "other"), text);
+        b.appendChild(el("span", "tk-sub", footer));
+        return b;
+      }
+
+      function draw(list) {
         messages.innerHTML = "";
         if (list.length === 0) {
           messages.appendChild(el("p", "empty-note", "No messages yet. Start the conversation below."));
-          return;
         }
         for (const m of list) {
-          const bubble = el("div", "chat-bubble " + (m.is_mine ? "mine" : "other"), m.body);
-          bubble.appendChild(el("span", "tk-sub", (m.is_mine ? "You" : m.sender_name) + " · " + niceTime(m.sent_at)));
-          messages.appendChild(bubble);
+          messages.appendChild(bubble(m.body, m.is_mine, (m.is_mine ? "You" : m.sender_name) + " · " + niceTime(m.sent_at)));
         }
-                if (t.chat_closed) {
+        if (t.chat_closed) {
           messages.appendChild(el("p", "empty-note", "This ticket is resolved, so the chat is closed."));
         }
         messages.scrollTop = messages.scrollHeight;
+      }
+
+      async function loadMessages() {
+        try {
+          const list = await getJSON(`/tickets/${ticketId}/messages`);
+          const now = list.length + ":" + (list.length ? list[list.length - 1].id : "");
+          if (now !== lastSeen) {   // only redraw if there's something new
+            lastSeen = now;
+            draw(list);
+          }
+        } catch (e) {
+          console.error("Could not load messages", e);
+        }
       }
 
       form.onsubmit = async (event) => {
@@ -276,18 +293,34 @@ document.addEventListener("DOMContentLoaded", () => {
         const input = document.getElementById("chat-input");
         const text = input.value.trim();
         if (!text) return;
+
+        // Show the message straight away, before the server has answered
+        input.value = "";
+        const pending = bubble(text, true, "Sending…");
+        messages.querySelector(".empty-note")?.remove();
+        messages.appendChild(pending);
+        messages.scrollTop = messages.scrollHeight;
+
         try {
           await postForm(`/tickets/${ticketId}/messages`, { body: text });
-          input.value = "";
+          lastSeen = ""; // force a redraw with the saved message and its real time
           loadMessages();
         } catch (e) {
+          pending.remove();
+          input.value = text; // give the text back so it isn't lost
           toast(e.message, true);
         }
       };
 
       loadMessages();
       clearInterval(chatTimer);
-      chatTimer = setInterval(loadMessages, 10000); // check for new messages every 10 seconds
+      // Check for new messages every 3 seconds, but only while the page is visible
+      chatTimer = setInterval(() => {
+        if (!document.hidden) loadMessages();
+      }, 3000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) loadMessages();
+      });
     }
 
     loadTicket();
