@@ -308,8 +308,8 @@ if (communityForm) {
         else setStatus("env-humidity-status", "alert", h < 20 ? "Very dry" : "Very humid");
 
         const c = r.co2_ppm;
-        if (c < 1000) setStatus("env-co2-status", "good", "Fresh air");
-        else if (c < 1500) setStatus("env-co2-status", "warning", "Open a window");
+        if (c < 800) setStatus("env-co2-status", "good", "Fresh air");
+        else if (c < 1200) setStatus("env-co2-status", "warning", "Ventilate");
         else setStatus("env-co2-status", "alert", "Ventilate now");
       } catch (e) {
         console.error("Could not load sensor data", e);
