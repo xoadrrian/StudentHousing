@@ -214,9 +214,11 @@ body {
   max-width: 1060px;
   margin: 0 auto;
   padding: clamp(12px, 2.5vh, 36px) 24px clamp(12px, 2vh, 32px);
-  /* Fill the screen below the navbar (64px); the shared-tasks row takes the leftover height */
-  height: calc(100vh - 64px);   /* fallback for older browsers */
-  height: calc(100dvh - 64px);
+  /* At least the screen below the navbar; the shared-tasks row takes the leftover height.
+     min-height (not height): if the content needs more room, the page grows and scrolls
+     instead of the content spilling out of this box. */
+  min-height: calc(100vh - var(--navbar-h, 64px));   /* fallback for older browsers */
+  min-height: calc(100dvh - var(--navbar-h, 64px));
   display: flex;
   flex-direction: column;
 }
@@ -303,6 +305,9 @@ body {
 .summary-body {
   flex: 1;
   padding: 8px 14px;
+  /* Long To Buy / To Do lists scroll inside the card instead of making it taller */
+  max-height: clamp(40px, 9vh, 140px);
+  overflow-y: auto;
 }
 
 .summary-footer {
@@ -362,7 +367,9 @@ body {
   grid-template-columns: 1fr 1fr;
   grid-template-rows: minmax(0, 1fr);
   gap: 36px;
-  flex: 1;            /* grows and shrinks with the screen height */
+  flex: 1 1 0px;      /* grows and shrinks with the screen height. "0px", not "flex: 1" (= 0%):
+                         a % basis can't be resolved under min-height, so the row would grow
+                         with its content instead of its lists scrolling inside */
   min-height: 240px;  /* below this the page scrolls instead of squashing the lists */
   max-height: 560px;  /* on big monitors the cards stop growing */
 }
@@ -612,7 +619,7 @@ body {
    with fixed list heights so the cards don't collapse */
 @media (max-width: 820px) {
   .main-container {
-    height: auto;
+    min-height: 0;
     display: block;
   }
 
