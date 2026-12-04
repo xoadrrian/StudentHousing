@@ -68,7 +68,10 @@
   font-weight: 400;
   opacity: 0.9;
   transition: opacity 0.2s ease;
-  padding-bottom: 4px;
+  /* same space above and below, and a border on every link (transparent unless active),
+     so the link text sits on the navbar's centre line like the rest of the navbar */
+  padding: 6px 0 4px;
+  border-bottom: 2px solid transparent;
 }
 
 .nav-link:hover {

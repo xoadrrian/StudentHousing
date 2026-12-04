@@ -213,19 +213,19 @@ body {
 .main-container {
   max-width: 1060px;
   margin: 0 auto;
-  padding: 36px 24px 60px;
+  padding: 16px 24px 12px;
 }
 
 /* Welcome Header */
 .welcome-section {
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .welcome-section h1 {
-  font-size: 1.85rem;
+  font-size: 1.6rem;
   font-weight: 700;
   color: #2c4c76;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
 }
 
 .subtitle {
@@ -245,8 +245,8 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 32px;
-  margin-bottom: 15px;
+  margin-top: 12px;
+  margin-bottom: 8px;
 }
 
 /* Shared Card Styling */
@@ -260,9 +260,9 @@ body {
 .summary-card {
   display: flex;
   align-items: stretch;
-  padding: 18px 28px;
-  margin-bottom: 30px;
-  min-height: 115px;
+  padding: 14px 28px;
+  margin-bottom: 14px;
+  min-height: 105px;
 }
 
 .summary-col {
@@ -353,7 +353,7 @@ body {
 }
 
 .panel-card {
-  padding: 24px 28px;
+  padding: 16px 28px;
   min-height: auto;
   display: flex;
   flex-direction: column;
@@ -361,14 +361,14 @@ body {
 
 #chore-tasks-container {
   flex: none;
-  height: 112px;
+  height: 80px;
   overflow-y: auto;
   padding-right: 6px;
 }
 
 #shared-supplies-list {
   flex: none;
-  height: 162px;
+  height: 148px;
   overflow-y: auto;
   padding-right: 6px;
 }
@@ -376,7 +376,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
 }
 
 .panel-header h2 {
@@ -457,9 +457,9 @@ body {
 
 /* Room Environment Card */
 .environment-card {
-  margin-top: 12px;
-  margin-bottom: 32px;
-  padding: 24px 32px;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 14px 32px;
   background-color: #ffffff;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
@@ -481,8 +481,8 @@ body {
 
 .env-header {
   width: 100%;
-  padding-bottom: 10px;
-  margin-bottom: 16px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
   border-bottom: 1px solid #e2e8f0;
 }
 
@@ -537,7 +537,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 15px;
+  margin-bottom: 8px;
 }
 
 .env-title-row .subtitle2 {
