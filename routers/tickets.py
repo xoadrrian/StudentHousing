@@ -11,6 +11,8 @@ from database import get_db
 from models import Building, Message, Role, Room, Tenant, Ticket, TicketPhoto, User, Worker
 from routers.auth import get_current_user, require_role
 
+from cache import remember
+
 load_dotenv()
 
 router = APIRouter(prefix="/tickets", tags=["Tickets"])
@@ -53,16 +55,16 @@ def photo_link(ticket_id: int, db: Session) -> str | None:
 def first_name(user_id: uuid.UUID | None, db: Session) -> str | None:
     if user_id is None:
         return None
-    person = db.get(User, user_id)
+    person = remember(db, User, user_id)
     return person.first_name if person else None
 
 
 def building_of_ticket(ticket: Ticket, db: Session) -> Building | None:
-    tenant = db.get(Tenant, ticket.tenant_id)
+    tenant = remember(db, Tenant, ticket.tenant_id)
     if tenant is None:
         return None
-    room = db.get(Room, tenant.room_id)
-    return db.get(Building, room.building_id) if room else None
+    room = remember(db, Room, tenant.room_id)
+    return remember(db, Building, room.building_id) if room else None
 
 
 def my_part_in(ticket: Ticket, user: User, db: Session) -> str | None:
@@ -113,8 +115,8 @@ def allowed_statuses(ticket: Ticket, part: str) -> list[str]:
 
 
 def ticket_summary(ticket: Ticket, db: Session) -> dict:
-    tenant = db.get(Tenant, ticket.tenant_id)
-    room = db.get(Room, tenant.room_id) if tenant else None
+    tenant = remember(db, Tenant, ticket.tenant_id)
+    room = remember(db, Room, tenant.room_id) if tenant else None
     return {
         "id": ticket.id,
         "title": ticket.title,

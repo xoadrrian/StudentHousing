@@ -319,6 +319,6 @@ if (communityForm) {
     }
 
     loadEnvironment();
-    setInterval(loadEnvironment, 10000);
+    setInterval(loadEnvironment, 30000);
   }
 });

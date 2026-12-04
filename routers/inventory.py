@@ -8,6 +8,8 @@ from database import get_db
 from models import Role, Room, SupplyItem, SupplyItemMember, Tenant, User
 from routers.auth import require_role
 
+from cache import remember
+
 router = APIRouter(prefix="/api/inventory", tags=["Inventory"])
 tenant_only = require_role(Role.tenant)
 
@@ -15,7 +17,7 @@ tenant_only = require_role(Role.tenant)
 # ---------- helpers ----------
 
 def my_building_id(user: User, db: Session) -> int:
-    room = db.get(Room, user.tenant.room_id)
+    room = remember(db, Room, user.tenant.room_id)
     return room.building_id
 
 
@@ -37,7 +39,7 @@ def next_person(item: SupplyItem) -> uuid.UUID | None:
 def first_name(user_id: uuid.UUID | None, db: Session) -> str | None:
     if user_id is None:
         return None
-    person = db.get(User, user_id)
+    person = remember(db, User, user_id)
     return person.first_name if person else None
 
 
