@@ -21,6 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
       toast.remove();
     }, 3000);
   }
+    window.showToast = showToast;
+
 
   // NAVIGATION BAR
 
@@ -46,6 +48,12 @@ document.addEventListener("DOMContentLoaded", () => {
       .toUpperCase()
       .slice(0, 2);
 
+        // Workers get a link to their own task list; tenants get Home and My Tickets
+    const navLinks = userRole === "worker"
+      ? `<a href="/worker" class="nav-link active">My Tasks</a>`
+      : `<a href="/home" class="nav-link ${currentPage === "/home" ? "active" : ""}">Home</a>
+            <a href="/myTickets" class="nav-link ${isTicketsSection ? "active" : ""}">My Tickets</a>`;
+
     navPlaceholder.innerHTML = `
       <header class="navbar">
         <div class="nav-container">
@@ -60,8 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
           <!-- Center: Navigation Links -->
           <nav class="nav-links">
-            <a href="/home" class="nav-link ${currentPage === "/home" ? "active" : ""}">Home</a>
-            <a href="/myTickets" class="nav-link ${isTicketsSection ? "active" : ""}">My Tickets</a>
+                        ${navLinks}
           </nav>
 
           <!-- Right: User Role, Avatar & Name -->
@@ -76,20 +83,6 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-  // Get existing tickets from browser memory
-  function getTickets() {
-    const saved = localStorage.getItem("bv_tickets");
-    return saved ? JSON.parse(saved) : [];
-  }
-
-  // Save a new ticket into browser memory
-  function saveTicket(newTicket) {
-    const tickets = getTickets();
-    tickets.push(newTicket);
-    localStorage.setItem("bv_tickets", JSON.stringify(tickets));
-  }
-
-
   // 1. LOGIC FOR TICKET FORM 1 (REPAIR REQUEST)
   const maintenanceForm = document.getElementById("maintenance-form");
 
@@ -100,6 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const formData = new FormData();
       formData.append("title", document.getElementById("title").value);
       formData.append("description", document.getElementById("description").value);
+      formData.append("category", "repair");
 
       const imageFile = document.getElementById("image").files[0];
       if (imageFile) {
@@ -187,6 +181,8 @@ if (communityForm) {
                 description
             );
 
+            formData.append("category", "community");
+
             try {
 
                 const response =
@@ -235,141 +231,6 @@ if (communityForm) {
     );
 
 }
-
-
-  // 3. LOGIC FOR MY TICKETS PAGE (DISPLAYING)
-
-  const maintenanceList = document.getElementById("maintenance-reports-list");
-  const communityList = document.getElementById("community-reports-list");
-
-if (maintenanceList && communityList) {
-
-    fetch("/tickets/mine")
-        .then(response => response.json())
-        .then(tickets => {
-
-            tickets.forEach((ticket) => {
-      const ticketCard = document.createElement("div");
-      ticketCard.className = "report-item";
-      ticketCard.innerHTML = `
-        <h3>${ticket.title}</h3>
-        <p>${ticket.description}</p>
-      `;
-
-      ticketCard.addEventListener("click", () => {
-        localStorage.setItem("selected_ticket_id", ticket.id);
-        window.location.href = "/ticketDetails";
-      });
-
-      maintenanceList.appendChild(ticketCard);
-    });
-
-            if (!maintenanceList.children.length) {
-                maintenanceList.innerHTML =
-                    `<p class="empty-note">No repair requests yet.</p>`;
-            }
-
-            if (!communityList.children.length) {
-                communityList.innerHTML =
-                    `<p class="empty-note">No community complaints yet.</p>`;
-            }
-
-        })
-        .catch(error => {
-            console.error("Could not load tickets:", error);
-        });
-}
-
-
-  // 4. LOGIC FOR TICKET DETAILS & CHAT PANEL
-  
-const detailsContent =
-    document.getElementById("ticket-details-content");
-
-if (detailsContent) {
-
-    const selectedId =
-        Number(localStorage.getItem("selected_ticket_id"));
-
-    fetch(`/tickets/${selectedId}`)
-        .then(response => response.json())
-        .then(ticket => {
-
-            document.getElementById("ticket-title")
-                .textContent = ticket.title;
-
-            document.getElementById("ticket-description")
-                .textContent = ticket.description;
-
-            document.getElementById("ticket-category")
-                .textContent = ticket.status;
-
-            if (ticket.photo_path) {
-
-                const imgSection =
-                    document.getElementById("ticket-image-section");
-
-                const imgTag =
-                    document.getElementById("ticket-image");
-
-                imgTag.src = ticket.photo_path;
-
-                imgSection.classList.remove("hidden");
-
-            }
-
-        })
-        .catch(error => {
-
-            console.error(
-                "Could not load ticket details",
-                error
-            );
-
-        });
-
-
-
-    // Chat Panel Logic
-    const chatForm = document.getElementById("chat-form");
-    const chatMessages = document.getElementById("chat-messages");
-    const chatKey = `bv_chat_${selectedId}`;
-
-    function renderMessages() {
-      const saved = JSON.parse(localStorage.getItem(chatKey) || "[]");
-      if (!saved.length) {
-       chatMessages.innerHTML =
-    `<p class="empty-note">
-        No messages yet. Start the conversation below.
-     </p>`; 
-        return;
-      }
-      chatMessages.innerHTML = saved
-    .map(
-        (msg) =>
-            `<div class="chat-bubble ${msg.sender}">${msg.text}</div>`
-    )
-    .join("");
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    if (chatForm && chatMessages) {
-      renderMessages();
-      chatForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const input = document.getElementById("chat-input");
-        const text = input.value.trim();
-        if (!text) return;
-
-        const saved = JSON.parse(localStorage.getItem(chatKey) || "[]");
-        saved.push({ sender: "mine", text });
-        localStorage.setItem(chatKey, JSON.stringify(saved));
-        input.value = "";
-        renderMessages();
-      });
-    }
-  }
-
   
   // 5. ROOM ENVIRONMENT (LIVE SENSOR DATA)
 

@@ -1,0 +1,168 @@
+/* ---------- Shared styles for all ticket pages ---------- */
+
+/* Make "hidden" always win, even over display: flex rules */
+[hidden] {
+  display: none !important;
+}
+
+/* Status badges */
+.tk-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tk-badge.open { background-color: #edf2f7; color: #4a5568; }
+.tk-badge.assigned { background-color: #e4eefb; color: #2c4c76; }
+.tk-badge.in_progress { background-color: #fefcbf; color: #744210; }
+.tk-badge.resolved { background-color: #e6fffa; color: #234e52; }
+
+/* Card: title on the left, badge on the right */
+.tk-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Small grey line (who, room, date, worker / message time) */
+.tk-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.chat-bubble.mine .tk-sub {
+  color: #cbd5e1;
+}
+
+.empty-note {
+  color: #9ba3ae;
+  font-size: 0.85rem;
+}
+
+/* Title row on the details pages: title + status badge */
+.tk-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Status buttons */
+.tk-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.tk-btn {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #2c4c76;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tk-btn:hover {
+  background-color: #f2f6fb;
+}
+
+.tk-btn.primary {
+  background-color: #2e4e78;
+  border-color: #2e4e78;
+  color: #ffffff;
+}
+
+.tk-btn.primary:hover {
+  background-color: #23405f;
+}
+
+/* Manager ticket page: chat underneath the details */
+.manager-chat {
+  margin-top: 24px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 16px;
+}
+
+.manager-chat .chat-header {
+  font-weight: 700;
+  color: #2c4c76;
+  margin-bottom: 10px;
+}
+
+.manager-chat .chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.manager-chat .chat-bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.manager-chat .chat-bubble.mine {
+  align-self: flex-end;
+  background-color: #2e4e78;
+  color: #ffffff;
+}
+
+.manager-chat .chat-bubble.other {
+  align-self: flex-start;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+.manager-chat .chat-input-area {
+  display: flex;
+  gap: 8px;
+}
+
+.manager-chat .chat-input-area input {
+  flex: 1;
+  height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #d5dce4;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+/* Toasts (for pages whose own CSS doesn't have them) */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+}
+
+.toast {
+  background-color: #2e4e78;
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+.toast.error {
+  background-color: #c53030;
+}
