@@ -10,6 +10,8 @@ from models import Chore, ChoreAssignment, ChoreMember, Role, Room, Tenant, User
 from routers.auth import require_role
 from routers.inventory import my_building_id
 
+from cache import remember
+
 router = APIRouter(prefix="/api/chores", tags=["Chores"])
 tenant_only = require_role(Role.tenant)
 
@@ -68,7 +70,7 @@ def person_after(chore: Chore, person_id: uuid.UUID) -> uuid.UUID:
 
 
 def first_name(user_id: uuid.UUID, db: Session) -> str:
-    person = db.get(User, user_id)
+    person = remember(db, User, user_id)
     return person.first_name if person else "?"
 
 
@@ -137,7 +139,7 @@ def my_todo(user: User = Depends(tenant_only), db: Session = Depends(get_db)):
     return [
         {
             "turn_id": t.id,
-            "title": db.get(Chore, t.chore_id).title,
+            "title": remember(db, Chore, t.chore_id).title,
             "due_date": t.due_date.isoformat(),
             "overdue": t.due_date < date.today(),
         }
