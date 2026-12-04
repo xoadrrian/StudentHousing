@@ -46,6 +46,8 @@ This is the EN11 group 1 GitHub repo for our project - Website for student housi
 
    and add it to `.env` as `SECRET_KEY=<the value>`.
 
+   To use the manager's **Add user** page (`/users/new`), also add `SUPABASE_SERVICE_ROLE_KEY=<key>` from Supabase → Project Settings → API keys. This key bypasses all security: keep it in `.env` only.
+
 ## Working together
 
 1. **Pull first:** In GitHub Desktop, click *Fetch origin → Pull origin* to get the latest changes.

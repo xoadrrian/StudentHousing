@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BV Housing - Add User</title>
+</head>
+<body>
+  <a href="/manager">← back</a>
+  <h2>Add user</h2>
+
+  {% if message %}<p><strong>{{ message }}</strong></p>{% endif %}
+
+  <form method="post" action="/users/new">
+    <p><label>Email <input type="email" name="email" required></label></p>
+    <p><label>Temporary password <input type="password" name="password" minlength="6" required></label></p>
+    <p><label>First name <input name="first_name" required></label></p>
+    <p><label>Last name <input name="last_name" required></label></p>
+    <p>
+      <label>Role
+        <select name="role">
+          <option value="tenant">Tenant</option>
+          <option value="worker">Worker</option>
+          <option value="manager">Manager</option>
+        </select>
+      </label>
+    </p>
+    <p><label>Room number (tenants only) <input type="number" name="room_id"></label></p>
+    <button type="submit">Add user</button>
+  </form>
+</body>
+</html>
