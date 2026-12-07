@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from database import get_db
 from models import Role, SensorReading, User
-from routers.auth import require_role
+from routers.auth import get_current_user, require_role
 
 router = APIRouter(prefix="/api/sensors", tags=["sensors"])
 
@@ -20,13 +20,21 @@ def reading_to_dict(reading: SensorReading) -> dict:
     }
 
 
-@router.get("/rooms/{room_id}/latest")
-def get_latest_reading(room_id: int, db: Session = Depends(get_db)):
+def check_room_access(user: User, room_id: int) -> None:
+    """Managers and workers can see every room; tenants only their own."""
+    if user.role in (Role.manager, Role.worker):
+        return
+    if user.role == Role.tenant and user.tenant is not None and user.tenant.room_id == room_id:
+        return
+    raise HTTPException(status_code=403, detail="You don't have access to this room")
+
+
+def latest_reading_for_room(room_id: int, db: Session) -> dict:
     query = (
-    select(SensorReading)
-    .where(SensorReading.room_id == room_id)
-    .order_by(SensorReading.measured_at.desc())
-    .limit(1)
+        select(SensorReading)
+        .where(SensorReading.room_id == room_id)
+        .order_by(SensorReading.measured_at.desc())
+        .limit(1)
     )
     reading = db.scalars(query).first()
 
@@ -36,12 +44,24 @@ def get_latest_reading(room_id: int, db: Session = Depends(get_db)):
     return reading_to_dict(reading)
 
 
+@router.get("/rooms/{room_id}/latest")
+def get_latest_reading(
+    room_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    check_room_access(user, room_id)
+    return latest_reading_for_room(room_id, db)
+
+
 @router.get("/rooms/{room_id}/history")
 def get_reading_history(
     room_id: int,
     hours: int = Query(default=24, ge=1, le=168),
+    user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    check_room_access(user, room_id)
     since = datetime.now(timezone.utc) - timedelta(hours=hours)
 
     query = (
@@ -54,9 +74,12 @@ def get_reading_history(
 
     return [reading_to_dict(r) for r in readings]
 
+
 @router.get("/my-room/latest")
 def get_my_room_latest(
     user: User = Depends(require_role(Role.tenant)),
     db: Session = Depends(get_db),
 ):
-    return get_latest_reading(user.tenant.room_id, db)
+    if user.tenant is None:
+        raise HTTPException(status_code=404, detail="No room linked to this account")
+    return latest_reading_for_room(user.tenant.room_id, db)

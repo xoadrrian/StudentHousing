@@ -1,8 +1,13 @@
+/* Navbar height, also used by page layouts (home.css) to fill the rest of the screen */
+:root {
+  --navbar-h: 64px;
+}
+
 /* Navbar */
 .navbar {
   background-color: #2e4e78;
   color: #ffffff;
-  height: 64px;
+  height: var(--navbar-h);
   display: flex;
   align-items: center;
   padding: 0 40px;
@@ -68,7 +73,10 @@
   font-weight: 400;
   opacity: 0.9;
   transition: opacity 0.2s ease;
-  padding-bottom: 4px;
+  /* same space above and below, and a border on every link (transparent unless active),
+     so the link text sits on the navbar's centre line like the rest of the navbar */
+  padding: 6px 0 4px;
+  border-bottom: 2px solid transparent;
 }
 
 .nav-link:hover {
