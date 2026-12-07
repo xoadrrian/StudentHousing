@@ -89,21 +89,19 @@ body {
 .detail-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .detail-label {
-  font-size: 0.8rem;
+  font-size: 0.90rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: #9ba3ae;
+  color: #2c4c76;
 }
 
 .detail-value {
   font-size: 0.98rem;
-  color: #2c4c76;
-  line-height: 1.5;
+  color: #6a7a91;
+  line-height: 1.9;
   white-space: pre-wrap;
 }
 
