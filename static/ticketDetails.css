@@ -46,6 +46,7 @@ body {
   row-gap: 14px;
   column-gap: 36px;
   height: calc(100vh - 112px); 
+  overflow: hidden;
 }
 
 /* Shared Card Shadow */
@@ -59,7 +60,7 @@ body {
   border-radius: 12px;
   border: 1px solid #e2e8f0;
   box-shadow: 0 4px 20px rgba(46, 78, 120, 0.07);
-  padding: 28px 36px 36px;
+  padding: 28px 36px 28px;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -127,6 +128,7 @@ body {
 }
 
 .chat-header {
+  flex-shrink: 0;
   height: 52px;
   background-color: #f3f3f3;
   border-bottom: 1px solid #e6e8ec;
@@ -149,10 +151,13 @@ body {
 }
 
 .chat-input-area {
+  flex-shrink: 0;
   padding: 14px 18px 16px;
   display: flex;
   align-items: center;
   gap: 12px;
+  border-top: 1px solid #e6e8ec;
+  background-color: #ffffff;
 }
 
 .chat-input-area input {

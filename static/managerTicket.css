@@ -9,10 +9,8 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #e4eaf2;
   color: #2c4c76;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
+
 
 .hidden {
   display: none !important;
@@ -69,6 +67,12 @@ body {
   gap: 20px;
 }
 
+.details-header {
+  border-bottom: 1px solid #d5dce4;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+}
+
 
 .manager-chat {
   margin-top: 16px;
@@ -89,11 +93,30 @@ body {
   gap: 10px;
 }
 
+.details-header h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #9ba3ae;
+  padding-left: 8px;
+}
+
+.detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: 0.90rem;
+  font-weight: 700;
+  color: #2c4c76;
+}
 
 .detail-value {
   font-size: 0.98rem;
-  color: #2c4c76;
-  line-height: 1.5;
+  font-weight: 400;
+  color: #6a7a91;
+  line-height: 1.9;
   white-space: pre-wrap;
 }
 
