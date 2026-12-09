@@ -12,27 +12,7 @@
 </head>
 <body data-page="manager-ticket">
 
-  <!-- Manager Navbar -->
-  <header class="navbar">
-    <div class="nav-container">
-      <div class="nav-left">
-        <a href="/" class="brand">BV Housing</a>
-        <form method="post" action="/logout" class="logout-form">
-          <button type="submit" class="nav-logout">Log out</button>
-        </form>
-      </div>
-
-      <nav class="nav-links">
-        <a href="/manager" class="nav-link active">Tickets</a>
-      </nav>
-
-      <div class="nav-user">
-        <span class="role-badge">Manager</span>
-        <div class="user-avatar">{{ user.first_name[0] | upper }}</div>
-        <span class="user-name">{{ user.first_name }}</span>
-      </div>
-    </div>
-  </header>
+  {% include "_navbar.html" %}
 
   <!-- Main Single-Column Content -->
   <main class="details-container">
