@@ -29,35 +29,34 @@ document.addEventListener("DOMContentLoaded", () => {
   const navPlaceholder = document.getElementById("navbar-placeholder");
   if (navPlaceholder) {
     const currentPage = window.location.pathname;
-    const isTicketsSection = [
-      "/myTickets",
-      "/ticketDetails",
-      "/repairTicket",
-      "/communityComplaint"
-    ].includes(currentPage);
 
     // Takes logged-in user info from data attributes and renders the navigation bar dynamically
-    const userName = navPlaceholder.dataset.name;
+    const userName = navPlaceholder.dataset.name.trim();
     const userRole = navPlaceholder.dataset.role;
 
     // Automatically generate initials
     const initials = userName
       .split(" ")
+      .filter(Boolean)
       .map(part => part[0])
       .join("")
       .toUpperCase()
       .slice(0, 2);
 
-        // Workers get a link to their own task list; tenants get Home and My Tickets
-    const navLinks = userRole === "worker"
-      ? `<a href="/worker" class="nav-link active">My Tasks</a>`
-      : `<a href="/home" class="nav-link ${currentPage === "/home" ? "active" : ""}">Home</a>
-            <a href="/myTickets" class="nav-link ${isTicketsSection ? "active" : ""}">My Tickets</a>`;
+    // The links each role sees: [label, link, pages where that link is highlighted]
+    const LINKS_BY_ROLE = {
+      tenant: [
+        ["Home", "/home", ["/home", "/addItem", "/addChore"]],
+        ["My Tickets", "/myTickets", ["/myTickets", "/ticketDetails", "/repairTicket", "/communityComplaint"]],
+      ],
+      worker: [["My Tasks", "/worker", ["/worker", "/ticketDetails"]]],
+      manager: [["Tickets", "/manager", ["/manager", "/managerTicket"]]],
+    };
 
     navPlaceholder.innerHTML = `
       <header class="navbar">
         <div class="nav-container">
-          
+
           <!-- Left: Brand & Log Out -->
           <div class="nav-left">
             <a href="/" class="brand">BV Housing</a>
@@ -67,20 +66,32 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
 
           <!-- Center: Navigation Links -->
-          <nav class="nav-links">
-                        ${navLinks}
-          </nav>
+          <nav class="nav-links"></nav>
 
           <!-- Right: User Role, Avatar & Name -->
           <div class="nav-user">
-            <span class="role-badge">${userRole}</span>
-            <div class="user-avatar">${initials}</div>
-            <span class="user-name">${userName}</span>
+            <span class="role-badge"></span>
+            <div class="user-avatar"></div>
+            <span class="user-name"></span>
           </div>
 
         </div>
       </header>
     `;
+
+    // Names go in as text, not HTML, so a name can never inject markup into the page
+    const nav = navPlaceholder.querySelector(".nav-links");
+    for (const [label, href, activeOn] of LINKS_BY_ROLE[userRole] || []) {
+      const link = document.createElement("a");
+      link.href = href;
+      link.className = "nav-link" + (activeOn.includes(currentPage) ? " active" : "");
+      link.textContent = label;
+      nav.appendChild(link);
+    }
+    navPlaceholder.querySelector(".role-badge").textContent =
+      userRole.charAt(0).toUpperCase() + userRole.slice(1);
+    navPlaceholder.querySelector(".user-avatar").textContent = initials;
+    navPlaceholder.querySelector(".user-name").textContent = userName;
   }
 
   // TICKET FORMS (repair request + community complaint)

@@ -16,7 +16,7 @@
 
   <!-- Main Two-Column Content -->
   <main class="details-container">
-     <a href="/myTickets" class="btn-back">← Back</a>
+     <a href="{{ '/worker' if user.role.value == 'worker' else '/myTickets' }}" class="btn-back">← Back</a>
     <!-- Left Card: Ticket Information -->
     <section class="card details-card">
       <div class="details-header">
