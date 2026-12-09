@@ -313,15 +313,19 @@ document.addEventListener("DOMContentLoaded", () => {
       };
 
       loadMessages();
+      refreshChat = loadMessages; // the visibility listener below always uses the latest one
       clearInterval(chatTimer);
       // Check for new messages every 3 seconds, but only while the page is visible
       chatTimer = setInterval(() => {
         if (!document.hidden) loadMessages();
       }, 3000);
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) loadMessages();
-      });
     }
+
+    // Registered once (showChat runs again after every status change or assignment)
+    let refreshChat = null;
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && refreshChat) refreshChat();
+    });
 
     loadTicket();
   }
