@@ -83,43 +83,58 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-  // 1. LOGIC FOR TICKET FORM 1 (REPAIR REQUEST)
-  const maintenanceForm = document.getElementById("maintenance-form");
+  // TICKET FORMS (repair request + community complaint)
+  // One handler for both forms. The Save button stays locked while the
+  // request runs, so double-clicking can't create the same ticket twice.
 
-  if (maintenanceForm) {
-    maintenanceForm.addEventListener("submit", async (event) => {
+  function setupTicketForm(form, category, successText) {
+    const saveButton = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (saveButton.disabled) return; // already sending
 
       const formData = new FormData();
       formData.append("title", document.getElementById("title").value);
       formData.append("description", document.getElementById("description").value);
-      formData.append("category", "repair");
+      formData.append("category", category);
 
-      const imageFile = document.getElementById("image").files[0];
-      if (imageFile) {
-        formData.append("image", imageFile);
-      }
+      const imageInput = document.getElementById("image");
+      const imageFile = imageInput ? imageInput.files[0] : null;
+      if (imageFile) formData.append("image", imageFile);
 
+      saveButton.disabled = true;
       try {
-        const response = await fetch("/tickets/submit", {
-          method: "POST",
-          body: formData
-        });
+        const response = await fetch("/tickets/submit", { method: "POST", body: formData });
 
         if (response.ok) {
-          showToast("Ticket submitted successfully");
-          setTimeout(() => {
-            window.location.href = "/myTickets";
-          }, 900);
-        } else {
-          showToast("Ticket submission failed", true);
+          const result = await response.json().catch(() => ({}));
+          if (imageFile && result.photo_saved === false) {
+            showToast("Ticket saved, but the photo could not be uploaded", true);
+          } else {
+            showToast(successText);
+          }
+          // Keep the button locked: we're leaving the page
+          setTimeout(() => { window.location.href = "/myTickets"; }, 900);
+          return;
         }
+
+        const error = await response.json().catch(() => ({}));
+        showToast(error.detail || "Submission failed", true);
       } catch (error) {
         console.error(error);
         showToast("An error occurred while submitting", true);
       }
+      saveButton.disabled = false; // only unlock when it failed, so they can retry
     });
   }
+
+  const maintenanceForm = document.getElementById("maintenance-form");
+  if (maintenanceForm) setupTicketForm(maintenanceForm, "repair", "Ticket submitted successfully");
+
+  const communityForm = document.getElementById("community-form");
+  if (communityForm) setupTicketForm(communityForm, "community", "Complaint submitted successfully");
+
 
 const imageInput = document.getElementById("image");
 const imagePreview = document.getElementById("image-preview");
@@ -149,88 +164,6 @@ if (imageInput && imagePreview) {
 }
 
 
-  // 2. LOGIC FOR TICKET FORM 2 (COMMUNITY)
-
-const communityForm =
-    document.getElementById("community-form");
-
-if (communityForm) {
-
-    communityForm.addEventListener(
-        "submit",
-        async (event) => {
-
-            event.preventDefault();
-
-            const title =
-                document.getElementById("title").value;
-
-            const description =
-                document.getElementById("description").value;
-
-            const formData =
-                new FormData();
-
-            formData.append(
-                "title",
-                title
-            );
-
-            formData.append(
-                "description",
-                description
-            );
-
-            formData.append("category", "community");
-
-            try {
-
-                const response =
-                    await fetch(
-                        "/tickets/submit",
-                        {
-                            method: "POST",
-                            body: formData
-                        }
-                    );
-
-                if (response.ok) {
-
-                    showToast(
-                        "Complaint submitted successfully"
-                    );
-
-                    setTimeout(() => {
-
-                        window.location.href =
-                            "/myTickets";
-
-                    }, 900);
-
-                } else {
-
-                    showToast(
-                        "Complaint submission failed",
-                        true
-                    );
-
-                }
-
-            } catch (error) {
-
-                console.error(error);
-
-                showToast(
-                    "An error occurred while submitting",
-                    true
-                );
-
-            }
-
-        }
-    );
-
-}
   
   // 5. ROOM ENVIRONMENT (LIVE SENSOR DATA)
 

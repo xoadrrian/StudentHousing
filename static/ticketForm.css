@@ -197,6 +197,12 @@ body {
   opacity: 0.75;
 }
 
+/* Locked while the ticket is being sent */
+.btn-save:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
 /* Responsive Adjustments */
 @media (max-width: 600px) {
   .ticket-form {
